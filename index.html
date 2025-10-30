@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#121417">
-    <title>Ru_Focus v2</title>
+    <title>RU FOCUS — v2.2</title>
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -14,23 +14,24 @@
     <div id="app" class="app">
       <aside class="sidebar" data-role="sidebar">
         <div class="brand">
-          <img src="assets/logo.svg" class="brand-logo" alt="R logo">
-          <div class="brand-title">Ru_Focus</div>
+          <img src="assets/logo.png" class="brand-logo" alt="RU FOCUS логотип">
+          <div class="brand-title">RU FOCUS</div>
         </div>
         <nav class="menu">
           <button class="menu-item" data-route="today"><span>Сегодня</span></button>
           <button class="menu-item" data-route="tasks"><span>Задачи</span></button>
           <button class="menu-item" data-route="finance"><span>Деньги</span></button>
           <button class="menu-item" data-route="habits"><span>Привычки</span></button>
-          <button class="menu-item" data-route="profile"><span>Профиль</span></button>
+          <button class="menu-item" data-route="analytics"><span>Аналитика</span></button>
         </nav>
       </aside>
+      <div class="scrim" data-role="scrim"></div>
 
       <main class="content">
         <header class="topbar">
-          <div class="logo-pack">
-            <img src="assets/logo.svg" class="r-logo" alt="R">
-            <div class="app-name">Ru_Focus</div>
+          <div class="logo-pack big">
+            <img src="assets/logo.png" class="r-logo" alt="RU FOCUS логотип">
+            <div class="app-name">RU FOCUS</div>
           </div>
           <button id="installBtn" class="install-btn" hidden>Установить</button>
         </header>
@@ -40,8 +41,8 @@
           <div class="cards-grid">
             <a class="card card-link" data-route="tasks"><div class="card-title">Задачи</div><div class="card-sub">Ближайшие дела</div></a>
             <a class="card card-link" data-route="habits"><div class="card-title">Привычки</div><div class="card-sub">Серия за неделю</div></a>
-            <a class="card card-link" data-route="finance"><div class="card-title">Деньги</div><div class="card-sub">Сегодняшние операции</div></a>
-            <a class="card card-link" data-route="profile"><div class="card-title">Профиль</div><div class="card-sub">Темы и настройки</div></a>
+            <a class="card card-link" data-route="finance"><div class="card-title">Деньги</div><div class="card-sub">Операции за сегодня</div></a>
+            <a class="card card-link" data-route="analytics"><div class="card-title">Аналитика</div><div class="card-sub">Дашборд прогресса</div></a>
           </div>
         </section>
 
@@ -49,13 +50,16 @@
           <h1>Задачи</h1>
           <div class="row">
             <input id="taskInput" class="input" placeholder="Быстро добавить задачу и Enter">
+            <input id="taskDueInput" type="date" class="input small" title="Дедлайн">
           </div>
           <div class="filters">
             <button class="chip is-active" data-filter="all">Все</button>
             <button class="chip" data-filter="today">Сегодня</button>
             <button class="chip" data-filter="open">Открытые</button>
+            <button class="chip" data-filter="overdue">Просроченные</button>
           </div>
-          <ul id="taskList" class="list"></ul>
+          <ul id="taskList" class="list tasks"></ul>
+          <button class="fab" id="fabAddTask" title="Добавить задачу">+</button>
         </section>
 
         <section id="screen-finance" class="screen">
@@ -77,30 +81,26 @@
           <h1>Привычки</h1>
           <div class="row">
             <input id="habitInput" class="input" placeholder="Новая привычка">
+            <input id="habitDueInput" type="date" class="input small" title="Дата цели">
             <button id="addHabit" class="btn">Добавить</button>
           </div>
-          <ul id="habitList" class="list"></ul>
+          <ul id="habitList" class="list habits"></ul>
         </section>
 
-        <section id="screen-profile" class="screen">
-          <h1>Профиль</h1>
-          <p class="muted">Темная графитовая тема с лайм‑неоном. PWA готово.</p>
-          <div class="row"><button id="toggleTheme" class="btn ghost">Сброс данных (демо)</button></div>
+        <section id="screen-analytics" class="screen">
+          <h1>Аналитика</h1>
+          <div class="cards-grid analytics">
+            <div class="card"><div class="card-title">Задачи: неделя</div><div id="tasksStats" class="stat"></div></div>
+            <div class="card"><div class="card-title">Привычки: % выполнения</div><div id="habitsStats" class="stat"></div></div>
+            <div class="card"><div class="card-title">Финансы: баланс недели</div><div id="financeStats" class="stat"></div></div>
+          </div>
         </section>
       </main>
 
-      <nav class="bottom-nav" data-role="bottomnav">
-        <button class="bn-item" data-route="today">Сегодня</button>
-        <button class="bn-item" data-route="tasks">Задачи</button>
-        <button class="bn-item" data-route="finance">Деньги</button>
-        <button class="bn-item" data-route="habits">Привычки</button>
-        <button class="bn-item" data-route="profile">Профиль</button>
-      </nav>
+      <div class="swipe-zone" data-role="swipezone"></div>
     </div>
 
     <script src="js/app.js"></script>
-    <script>
-      if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }
-    </script>
+    <script>if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }</script>
   </body>
 </html>
